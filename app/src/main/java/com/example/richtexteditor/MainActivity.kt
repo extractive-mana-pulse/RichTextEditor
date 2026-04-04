@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.richtexteditor.rich_text_editor.RichTextEditorRoot
+import com.example.richtexteditor.rich_text_editor.RichTextEditorViewModel
 import com.example.richtexteditor.ui.theme.RichTextEditorTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,30 +21,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val viewModel : RichTextEditorViewModel = viewModel()
             RichTextEditorTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                RichTextEditorRoot(
+                    viewModel = viewModel,
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    RichTextEditorTheme {
-        Greeting("Android")
     }
 }
