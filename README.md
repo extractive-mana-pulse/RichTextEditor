@@ -7,6 +7,11 @@ A lightweight, pure Kotlin (no libs used), material3 expressive, open source ric
 
 ---
 
+## Demo
+<details>
+   https://github.com/user-attachments/assets/826741a4-b81a-451c-b674-a39afc7b5dc0
+</details>
+
 ## 📸 Screenshots
 
 <details>
